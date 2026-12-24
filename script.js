@@ -65,7 +65,10 @@ document.addEventListener('DOMContentLoaded', function() {
       if (href !== '#' && href.length > 1) {
         e.preventDefault();
         const target = document.querySelector(href);
-        if (target) {
+        if (target && target.classList.contains('hero')) {
+          // La section d'accueil est en position sticky : on remonte en haut de page
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        } else if (target) {
           target.scrollIntoView({
             behavior: 'smooth',
             block: 'start'
@@ -401,44 +404,3 @@ if (!document.getElementById('email-copy-animation')) {
   `;
   document.head.appendChild(style);
 }
-
-// ===================================
-// LIGHTBOX GALERIE PHOTO
-// ===================================
-document.addEventListener('DOMContentLoaded', function() {
-  const lightbox = document.getElementById('lightbox');
-  const lightboxImg = document.getElementById('lightbox-img');
-  const closeBtn = document.querySelector('.lightbox-close');
-  const galleryImages = document.querySelectorAll('.gallery-card-image img');
-
-  // Ouvrir le lightbox au clic sur une image
-  galleryImages.forEach(function(img) {
-    img.addEventListener('click', function() {
-      lightbox.style.display = 'block';
-      lightboxImg.src = this.src;
-    });
-  });
-
-  // Fermer le lightbox au clic sur la croix
-  if (closeBtn) {
-    closeBtn.addEventListener('click', function() {
-      lightbox.style.display = 'none';
-    });
-  }
-
-  // Fermer le lightbox au clic en dehors de l'image
-  if (lightbox) {
-    lightbox.addEventListener('click', function(e) {
-      if (e.target === lightbox) {
-        lightbox.style.display = 'none';
-      }
-    });
-  }
-
-  // Fermer le lightbox avec la touche Échap
-  document.addEventListener('keydown', function(e) {
-    if (e.key === 'Escape' && lightbox && lightbox.style.display === 'block') {
-      lightbox.style.display = 'none';
-    }
-  });
-});

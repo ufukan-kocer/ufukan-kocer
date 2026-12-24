@@ -24,195 +24,6 @@ body {
 }
 
 /* ===================================
-   LANDING PAGE (Pro / Photo)
-   =================================== */
-
-.landing-body {
-  margin: 0;
-  padding: 0;
-  height: 100vh;
-  overflow: hidden;
-}
-
-.landing-container {
-  display: flex;
-  height: 100vh;
-  position: relative;
-}
-
-.landing-panel {
-  flex: 1;
-  position: relative;
-  overflow: hidden;
-  transition: all 0.6s cubic-bezier(0.4, 0, 0.2, 1);
-  cursor: pointer;
-}
-
-.landing-pro {
-  background: url('assets/landing-pro.jpg') center/cover;
-  position: relative;
-}
-
-.landing-photo {
-  background: url('assets/landing-photo.jpeg') center/cover;
-  position: relative;
-}
-
-.landing-panel::after {
-  content: '';
-  position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  background: rgba(0,0,0,0.3);
-  transition: background 0.6s ease;
-  pointer-events: none;
-}
-
-.landing-pro::after {
-  background: transparent;
-  transition: opacity 0.6s ease;
-  opacity: 0.7;
-}
-
-.landing-photo::after {
-  background: transparent;
-  transition: opacity 0.6s ease;
-  opacity: 0.7;
-}
-
-/* Overlay sombre sur les images avec transition fluide */
-.landing-pro::before {
-  content: '';
-  position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  background: linear-gradient(135deg, rgba(0,0,0,0.7), rgba(0,0,0,0.4));
-  transition: opacity 0.6s ease;
-  pointer-events: none;
-  z-index: 0;
-}
-
-.landing-photo::before {
-  content: '';
-  position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  background: linear-gradient(135deg, rgba(0,0,0,0.7), rgba(0,0,0,0.4));
-  transition: opacity 0.6s ease;
-  pointer-events: none;
-  z-index: 0;
-}
-
-.landing-link {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  height: 100%;
-  text-decoration: none;
-  color: #fff;
-  position: relative;
-  z-index: 1;
-}
-
-.landing-content {
-  text-align: center;
-  transform: translateY(0);
-  transition: all 0.6s cubic-bezier(0.4, 0, 0.2, 1);
-  padding: 2rem;
-  position: relative;
-}
-
-.landing-content::before {
-  content: '';
-  position: absolute;
-  inset: -20px;
-  background: rgba(0, 0, 0, 0);
-  border-radius: 10px;
-  transition: background 0.6s ease;
-  z-index: -1;
-}
-
-.landing-container:hover .landing-panel:hover .landing-content::before {
-  background: rgba(0, 0, 0, 0.5);
-}
-
-.landing-content h1 {
-  font-size: 3.5rem;
-  font-weight: 700;
-  margin-bottom: 1rem;
-  letter-spacing: 2px;
-  text-transform: uppercase;
-  text-shadow: 2px 2px 20px rgba(0,0,0,0.8);
-}
-
-.landing-content p {
-  font-size: 1.2rem;
-  font-weight: 300;
-  letter-spacing: 1px;
-  text-shadow: 1px 1px 10px rgba(0,0,0,0.8);
-}
-
-/* Hover Effects */
-.landing-container:hover .landing-panel {
-  flex: 0.3;
-}
-
-.landing-container:hover .landing-panel:hover {
-  flex: 0.7;
-}
-
-.landing-container:hover .landing-panel:not(:hover) .landing-content {
-  opacity: 0.6;
-  transform: scale(0.9);
-}
-
-.landing-container:hover .landing-panel:hover .landing-content {
-  opacity: 1;
-  transform: scale(1.05);
-}
-
-.landing-container:hover .landing-panel:hover::after {
-  background: transparent;
-}
-
-/* Éclaircir l'image au hover en réduisant l'opacité de l'overlay */
-.landing-container:hover .landing-panel:hover::before {
-  opacity: 0;
-}
-
-.landing-footer {
-  position: fixed;
-  bottom: 20px;
-  left: 50%;
-  transform: translateX(-50%);
-  color: #fff;
-  font-size: 0.9rem;
-  z-index: 10;
-  text-shadow: 1px 1px 5px rgba(0,0,0,0.8);
-}
-
-/* Mobile */
-@media (max-width: 768px) {
-  .landing-container {
-    flex-direction: column;
-  }
-  
-  .landing-content h1 {
-    font-size: 2rem;
-  }
-  
-  .landing-content p {
-    font-size: 1rem;
-  }
-}
-
-/* ===================================
    PAGE HEADER & NAVIGATION
    =================================== */
 
@@ -401,6 +212,22 @@ body:not(.page-body) .main-header {
   }
 }
 
+/* Écrans de faible hauteur (paysage, petits mobiles) : tous les liens restent visibles */
+@media (max-width: 968px) and (max-height: 600px) {
+  .main-nav {
+    height: 100dvh;
+    gap: 2vh;
+    justify-content: safe center;
+    overflow-y: auto;
+  }
+
+  .main-nav a {
+    font-size: 1.1rem;
+    padding: 0.5rem 0;
+    flex-shrink: 0;
+  }
+}
+
 /* Animation blanche au scroll pour toutes les pages */
 .main-header.scrolled .main-nav a::after {
   background: linear-gradient(90deg, #ffffff, #ffffff);
@@ -493,15 +320,6 @@ body:not(.page-body) .main-header {
   animation: fadeInUp 1s ease 0.4s both;
 }
 
-.hero-description {
-  font-size: 1.2rem;
-  max-width: 800px;
-  margin: 0 auto 3rem;
-  line-height: 1.8;
-  color: rgba(255,255,255,0.9);
-  animation: fadeInUp 1s ease 0.6s both;
-}
-
 .btn-cv {
   display: inline-flex;
   align-items: center;
@@ -549,18 +367,6 @@ body:not(.page-body) .main-header {
 
 .hero-pro {
   background: url('assets/hero-pro.png') center/cover fixed;
-}
-
-.hero-photo {
-  background: url('photo/Photo.jpg') center/cover fixed;
-}
-
-.hero-photo .hero-content {
-  background: rgba(0, 0, 0, 0.6);
-  padding: 3rem 4rem;
-  border-radius: 20px;
-  backdrop-filter: blur(5px);
-  display: inline-block;
 }
 
 /* ===================================
@@ -1173,8 +979,8 @@ a.skill-tech-card {
   font-size: 1rem;
 }
 
-/* Sur mobile, pas de survol possible : le texte reste affiché en permanence */
-@media (max-width: 768px) {
+/* Sur mobile et tablette tactile, pas de survol possible : le texte reste affiché en permanence */
+@media (max-width: 768px), (hover: none) {
   .gallery-overlay {
     transform: translateY(0);
     opacity: 1;
@@ -1456,15 +1262,6 @@ a.skill-tech-card {
     gap: 2rem;
   }
   
-  .image-block {
-    display: block !important;
-  }
-  
-  .image-block img {
-    width: 100% !important;
-    height: auto !important;
-  }
-  
   .profile-photo {
     min-height: 400px;
   }
@@ -1556,10 +1353,6 @@ a.skill-tech-card {
   .hero-subtitle {
     font-size: 1.2rem;
     letter-spacing: 2px;
-  }
-  
-  .hero-description {
-    font-size: 1rem;
   }
   
   .btn-cv {
@@ -1734,14 +1527,6 @@ a.skill-tech-card {
   
   .main-nav {
     width: 100%;
-  }
-  
-  .landing-content h1 {
-    font-size: 1.8rem;
-  }
-  
-  .landing-content p {
-    font-size: 0.9rem;
   }
   
   .hamburger {
@@ -2571,6 +2356,23 @@ span.competence-tag {
   background-color: white;
 }
 
+/* Carte regroupant plusieurs périodes : dégradé plus dense pour la lisibilité */
+.experience-grid .card-multi .gallery-overlay {
+  background: linear-gradient(to top, rgba(0,0,0,0.95), rgba(0,0,0,0.8) 75%, transparent);
+}
+
+/* Texte affiché en permanence : il doit rester lisible sur les logos à fond blanc */
+@media (max-width: 768px), (hover: none) {
+  .experience-grid .gallery-overlay {
+    padding: 2rem 1.5rem 1.2rem;
+    background: linear-gradient(to top, rgba(0,0,0,0.95), rgba(0,0,0,0.8) 75%, transparent);
+  }
+
+  .experience-grid .card-multi .gallery-card-image img {
+    object-position: center top;
+  }
+}
+
 /* ===================================
    STYLES COMPÉTENCES GEII - Auto-évaluation
    =================================== */
@@ -2764,76 +2566,6 @@ span.competence-tag {
   .trace-desc {
     margin-left: 0;
     text-align: left;
-  }
-}
-
-/* ===================================
-   LIGHTBOX GALERIE PHOTO
-   =================================== */
-
-.lightbox {
-  display: none;
-  position: fixed;
-  z-index: 9999;
-  left: 0;
-  top: 0;
-  width: 100%;
-  height: 100%;
-  background-color: rgba(0, 0, 0, 0.9);
-  overflow: auto;
-}
-
-.lightbox-content {
-  margin: auto;
-  display: block;
-  max-width: 90%;
-  max-height: 90%;
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  transform: translate(-50%, -50%);
-  animation: zoom 0.3s;
-}
-
-@keyframes zoom {
-  from {
-    transform: translate(-50%, -50%) scale(0.8);
-    opacity: 0;
-  }
-  to {
-    transform: translate(-50%, -50%) scale(1);
-    opacity: 1;
-  }
-}
-
-.lightbox-close {
-  position: absolute;
-  top: 30px;
-  right: 50px;
-  color: #fff;
-  font-size: 50px;
-  font-weight: bold;
-  cursor: pointer;
-  transition: 0.3s;
-  z-index: 10000;
-}
-
-.lightbox-close:hover,
-.lightbox-close:focus {
-  color: #bbb;
-}
-
-/* Lightbox responsive */
-@media (max-width: 768px) {
-  .lightbox-close {
-    top: 15px;
-    right: 20px;
-    font-size: 40px;
-  }
-  
-  .lightbox-content {
-    max-width: 95%;
-    max-height: 85%;
   }
 }
 
